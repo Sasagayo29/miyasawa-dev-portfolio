@@ -37,13 +37,13 @@ export const translations = {
         {
           role: 'PL Developer Analyst / Consultant',
           company: 'AddValue & Kinross Gold Corporation',
-          date: 'Oct 2025 - Present',
+          date: 'Dec 2026 - Present',
           desc: 'Building enterprise software, RPA pipelines, offline-first PWAs, and industrial data architectures.',
         },
         {
           role: 'Industrial Data Analyst / Consultant',
           company: 'Radix & Kinross Gold Corporation',
-          date: 'Oct 2025 - Present',
+          date: 'Oct 2025 - Dec 2026',
           desc: 'Building enterprise software, RPA pipelines, offline-first PWAs, and industrial data architectures.',
         },
         {
@@ -208,16 +208,16 @@ export const translations = {
         'Verificando integridade dos serviços de missão crítica...\n[OK] MAPRIX Enterprise: Ativo e responsivo.\n[OK] MoviMeX: Sincronização em background operacional.\n[OK] KAD Console: Conexão WinRM e AD estabelecida.\nUptime: 99.99% - Operação industrial sem interrupções.',
       timeline: [
         {
-          role: 'Industrial Data Analyst / Consultor',
+          role: 'PL Developer Analyst / Consultor',
           company: 'AddValue & Kinross Gold Corporation',
-          date: 'Out 2025 - Presente',
+          date: 'Dez 2026 - Presente',
           desc: 'Desenvolvimento de soluções enterprise, automação RPA, PWA offline-first e arquitetura de dados industriais.',
         },
         {
-          role: 'Suporte Técnico N1/N2',
-          company: 'Softcom',
-          date: 'Mar 2025 - Ago 2025',
-          desc: 'Atendimento de infraestrutura, resolução de incidentes e estabilização de redes locais.',
+          role: 'Industrial Data Analyst / Consultor',
+          company: 'Radix & Kinross Gold Corporation',
+          date: 'Out 2025 - Dez 2026',
+          desc: 'Desenvolvimento de soluções enterprise, automação RPA, PWA offline-first e arquitetura de dados industriais.',
         },
         {
           role: 'Estágio em Automação e Monitoramento',
