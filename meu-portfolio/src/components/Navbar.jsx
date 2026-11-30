@@ -1,18 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Menu, X } from 'lucide-react';
-
-const navItems = [
-  { id: 'inicio', label: 'inicio.jsx' },
-  { id: 'sobre', label: 'sobre.jsx' },
-  { id: 'skills', label: 'skills.jsx' },
-  { id: 'stats', label: 'stats.jsx' },
-  { id: 'projetos', label: 'projetos.jsx' },
-  { id: 'contato', label: 'contato.jsx' },
-];
+import { Search, Menu, X, Globe } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Navbar({ onOpenContact }) {
+  const { lang, toggleLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = [
+    { id: 'inicio', label: t.nav.inicio },
+    { id: 'sobre', label: t.nav.sobre },
+    { id: 'skills', label: t.nav.skills },
+    { id: 'stats', label: t.nav.stats },
+    { id: 'projetos', label: t.nav.projetos },
+    { id: 'contato', label: t.nav.contato },
+  ];
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -52,8 +54,7 @@ export default function Navbar({ onOpenContact }) {
           <span>~/portfolio</span>
         </button>
 
-        <div className="flex items-center gap-2 md:gap-4">
-          {/* Links Desktop */}
+        <div className="flex items-center gap-2 md:gap-3">
           <div className="hidden lg:flex items-center">
             {navItems.map((item) => (
               <button
@@ -66,20 +67,31 @@ export default function Navbar({ onOpenContact }) {
             ))}
           </div>
 
-          {/* Botão Command Palette */}
+          {/* Seletor EN / PT */}
+          <button
+            type="button"
+            onClick={toggleLang}
+            title="Switch language / Alterar idioma"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs bg-gray-800/60 border border-gray-700 hover:border-terminal-green/60 rounded transition-colors"
+          >
+            <Globe size={13} className="text-terminal-green" />
+            <span className={lang === 'en' ? 'text-white font-bold' : 'text-gray-500'}>EN</span>
+            <span className="text-gray-600">/</span>
+            <span className={lang === 'pt' ? 'text-white font-bold' : 'text-gray-500'}>PT</span>
+          </button>
+
           <button
             onClick={triggerCommandPalette}
             className="flex items-center gap-2 px-3 py-1.5 text-xs text-gray-400 bg-gray-800/60 border border-gray-700 hover:border-terminal-green/60 hover:text-white rounded transition-colors"
           >
             <Search size={14} />
-            <span className="hidden sm:inline">Pesquisar...</span>
+            <span className="hidden sm:inline">{t.nav.search}</span>
             <span className="bg-gray-700/80 px-1.5 py-0.5 rounded text-[10px]">Ctrl K</span>
           </button>
 
-          {/* Botão Menu Mobile */}
           <button
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Abrir menu"
+            aria-label={t.nav.openMenu}
             className="lg:hidden p-2 text-gray-400 hover:text-white border border-gray-800 rounded bg-gray-900/60"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
@@ -87,7 +99,6 @@ export default function Navbar({ onOpenContact }) {
         </div>
       </div>
 
-      {/* Drawer Mobile */}
       {mobileOpen && (
         <div className="lg:hidden bg-[#0d1117]/98 border-t border-gray-800 px-4 py-3 space-y-1">
           {navItems.map((item) => (

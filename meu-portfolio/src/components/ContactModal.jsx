@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -9,9 +9,9 @@ import {
   ExternalLink,
   FileDown,
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const EMAIL = 'riquelmymiyasawaborges@gmail.com';
-const CV_PATH = '/curriculo.pdf';
 
 const GithubIcon = ({ size = 20, className = '' }) => (
   <svg
@@ -48,76 +48,6 @@ const LinkedinIcon = ({ size = 20, className = '' }) => (
   </svg>
 );
 
-// 5 nós distribuídos em pentágono regular (centro 200,200 | raio 132)
-const CONTACTS = [
-  {
-    id: 'cv',
-    label: 'Currículo',
-    sub: 'Baixar currículo atualizado (PDF)',
-    href: CV_PATH,
-    download: 'Riquelmy_Miyasawa_CV.pdf',
-    icon: FileDown,
-    x: 200,
-    y: 68,
-    xPct: 50,
-    yPct: 17,
-    accent: 'text-terminal-yellow border-terminal-yellow/40 group-hover:border-terminal-yellow',
-    glow: 'rgba(250, 204, 21, 0.25)',
-  },
-  {
-    id: 'github',
-    label: 'GitHub',
-    sub: 'github.com/Sasagayo29',
-    href: 'https://github.com/Sasagayo29',
-    icon: GithubIcon,
-    x: 326,
-    y: 159,
-    xPct: 81.5,
-    yPct: 39.8,
-    accent: 'text-white border-gray-500/40 group-hover:border-terminal-green',
-    glow: 'rgba(46, 160, 67, 0.3)',
-  },
-  {
-    id: 'copy',
-    label: 'Copiar E-mail',
-    sub: 'Copiar endereço para área de transferência',
-    action: 'copy',
-    icon: Copy,
-    x: 278,
-    y: 307,
-    xPct: 69.5,
-    yPct: 76.8,
-    accent: 'text-cyan-400 border-cyan-400/40 group-hover:border-cyan-400',
-    glow: 'rgba(34, 211, 238, 0.25)',
-  },
-  {
-    id: 'email',
-    label: 'E-mail',
-    sub: EMAIL,
-    href: `mailto:${EMAIL}`,
-    icon: Mail,
-    x: 122,
-    y: 307,
-    xPct: 30.5,
-    yPct: 76.8,
-    accent: 'text-terminal-green border-terminal-green/40 group-hover:border-terminal-green',
-    glow: 'rgba(46, 160, 67, 0.3)',
-  },
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    sub: '/in/riquelmy-miyasawa-borges',
-    href: 'https://www.linkedin.com/in/riquelmy-miyasawa-borges',
-    icon: LinkedinIcon,
-    x: 74,
-    y: 159,
-    xPct: 18.5,
-    yPct: 39.8,
-    accent: 'text-sky-400 border-sky-400/40 group-hover:border-sky-400',
-    glow: 'rgba(56, 189, 248, 0.25)',
-  },
-];
-
 // Fios externos conectando os 5 nós do pentágono
 const OUTER_WEB_THREADS = [
   'M 200 68 Q 252 129 326 159',
@@ -127,14 +57,86 @@ const OUTER_WEB_THREADS = [
   'M 74 159 Q 148 129 200 68',
 ];
 
-// Anel interno da teia
 const INNER_WEB_PATH =
   'M 200 127 Q 229 160 269 177 Q 246 215 243 259 Q 200 248 157 259 Q 154 215 131 177 Q 171 160 200 127 Z';
 
 export default function ContactModal({ isOpen, onClose }) {
+  const { t } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   const [hoveredId, setHoveredId] = useState(null);
   const [copied, setCopied] = useState(false);
+
+  const contacts = useMemo(
+    () => [
+      {
+        id: 'cv',
+        label: t.contactModal.nodes.cv.label,
+        sub: t.contactModal.nodes.cv.sub,
+        href: t.contactModal.cvPath,
+        download: t.contactModal.cvFilename,
+        icon: FileDown,
+        x: 200,
+        y: 68,
+        xPct: 50,
+        yPct: 17,
+        accent: 'text-terminal-yellow border-terminal-yellow/40 group-hover:border-terminal-yellow',
+        glow: 'rgba(250, 204, 21, 0.25)',
+      },
+      {
+        id: 'github',
+        label: t.contactModal.nodes.github.label,
+        sub: t.contactModal.nodes.github.sub,
+        href: 'https://github.com/Sasagayo29',
+        icon: GithubIcon,
+        x: 326,
+        y: 159,
+        xPct: 81.5,
+        yPct: 39.8,
+        accent: 'text-white border-gray-500/40 group-hover:border-terminal-green',
+        glow: 'rgba(46, 160, 67, 0.3)',
+      },
+      {
+        id: 'copy',
+        label: t.contactModal.nodes.copy.label,
+        sub: t.contactModal.nodes.copy.sub,
+        action: 'copy',
+        icon: Copy,
+        x: 278,
+        y: 307,
+        xPct: 69.5,
+        yPct: 76.8,
+        accent: 'text-cyan-400 border-cyan-400/40 group-hover:border-cyan-400',
+        glow: 'rgba(34, 211, 238, 0.25)',
+      },
+      {
+        id: 'email',
+        label: t.contactModal.nodes.email.label,
+        sub: t.contactModal.nodes.email.sub,
+        href: `mailto:${EMAIL}`,
+        icon: Mail,
+        x: 122,
+        y: 307,
+        xPct: 30.5,
+        yPct: 76.8,
+        accent: 'text-terminal-green border-terminal-green/40 group-hover:border-terminal-green',
+        glow: 'rgba(46, 160, 67, 0.3)',
+      },
+      {
+        id: 'linkedin',
+        label: t.contactModal.nodes.linkedin.label,
+        sub: t.contactModal.nodes.linkedin.sub,
+        href: 'https://www.linkedin.com/in/riquelmy-miyasawa-borges',
+        icon: LinkedinIcon,
+        x: 74,
+        y: 159,
+        xPct: 18.5,
+        yPct: 39.8,
+        accent: 'text-sky-400 border-sky-400/40 group-hover:border-sky-400',
+        glow: 'rgba(56, 189, 248, 0.25)',
+      },
+    ],
+    [t]
+  );
 
   useEffect(() => {
     if (!isOpen) {
@@ -161,11 +163,11 @@ export default function ContactModal({ isOpen, onClose }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback silencioso caso o navegador bloqueie clipboard
+      // Fallback silencioso
     }
   };
 
-  const activeNode = CONTACTS.find((c) => c.id === hoveredId);
+  const activeNode = contacts.find((c) => c.id === hoveredId);
 
   return (
     <AnimatePresence>
@@ -193,7 +195,7 @@ export default function ContactModal({ isOpen, onClose }) {
               </div>
               <button
                 onClick={onClose}
-                aria-label="Fechar modal de contatos"
+                aria-label="Close"
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 <X size={18} />
@@ -207,7 +209,6 @@ export default function ContactModal({ isOpen, onClose }) {
                   viewBox="0 0 400 400"
                   className="absolute inset-0 w-full h-full pointer-events-none"
                 >
-                  {/* Anel de radar externo */}
                   <motion.circle
                     cx="200"
                     cy="200"
@@ -222,7 +223,6 @@ export default function ContactModal({ isOpen, onClose }) {
                     style={{ transformOrigin: '200px 200px' }}
                   />
 
-                  {/* Anel interno da teia */}
                   <motion.path
                     d={INNER_WEB_PATH}
                     fill="none"
@@ -235,7 +235,6 @@ export default function ContactModal({ isOpen, onClose }) {
                     transition={{ duration: 0.55, delay: 0.15 }}
                   />
 
-                  {/* Fios externos do pentágono */}
                   {OUTER_WEB_THREADS.map((d, i) => (
                     <motion.path
                       key={i}
@@ -251,8 +250,7 @@ export default function ContactModal({ isOpen, onClose }) {
                     />
                   ))}
 
-                  {/* Linhas radiais do centro até cada nó */}
-                  {CONTACTS.map((node, idx) => {
+                  {contacts.map((node, idx) => {
                     const isHighlighted = hoveredId === node.id;
                     return (
                       <motion.line
@@ -277,7 +275,6 @@ export default function ContactModal({ isOpen, onClose }) {
                 <motion.button
                   type="button"
                   onClick={() => setExpanded((prev) => !prev)}
-                  title={expanded ? 'Recolher conexões' : 'Expandir conexões'}
                   whileTap={{ scale: 0.94 }}
                   className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0d1117] border-2 border-terminal-green flex flex-col items-center justify-center shadow-[0_0_25px_rgba(46,160,67,0.35)] hover:shadow-[0_0_35px_rgba(57,211,83,0.55)] transition-shadow"
                 >
@@ -286,12 +283,12 @@ export default function ContactModal({ isOpen, onClose }) {
                     RM
                   </span>
                   <span className="text-[8px] sm:text-[9px] text-gray-400 uppercase mt-0.5">
-                    {expanded ? 'ONLINE' : 'ABRIR'}
+                    {expanded ? t.contactModal.online : t.contactModal.open}
                   </span>
                 </motion.button>
 
                 {/* Nós de Contato */}
-                {CONTACTS.map((node, idx) => {
+                {contacts.map((node, idx) => {
                   const Icon = node.id === 'copy' && copied ? Check : node.icon;
                   const isExternal = node.href?.startsWith('http');
 
@@ -309,7 +306,7 @@ export default function ContactModal({ isOpen, onClose }) {
                         }
                       />
                       <span className="text-[10px] sm:text-[11px] font-bold text-white text-center leading-tight">
-                        {node.id === 'copy' && copied ? 'Copiado!' : node.label}
+                        {node.id === 'copy' && copied ? t.contactModal.copiedLabel : node.label}
                       </span>
                       {isExternal && (
                         <ExternalLink
@@ -378,10 +375,10 @@ export default function ContactModal({ isOpen, onClose }) {
               <span className="truncate">
                 <span className="text-terminal-green mr-1.5">&gt;</span>
                 {copied
-                  ? `Endereço ${EMAIL} copiado com sucesso.`
+                  ? `${EMAIL} ${t.contactModal.copiedHint}`
                   : activeNode
                   ? `${activeNode.label}: ${activeNode.sub}`
-                  : 'Clique em um nó para conectar ou no centro para alternar a teia.'}
+                  : t.contactModal.defaultHint}
               </span>
               <span className="text-[10px] text-gray-600 border border-gray-800 px-1.5 py-0.5 rounded shrink-0">
                 ESC

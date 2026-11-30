@@ -11,6 +11,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { fetchGithubStats } from '../services/github';
+import { useLanguage } from '../context/LanguageContext';
 
 const LEVEL_COLORS = [
   'bg-[#161b22] border border-white/5',
@@ -31,7 +32,16 @@ const LANG_COLORS = [
 
 const MAX_BAR_PX = 128;
 
+function formatMonthKey(key, locale) {
+  const [year, month] = key.split('-');
+  const label = new Intl.DateTimeFormat(locale, { month: 'short' })
+    .format(new Date(Number(year), Number(month) - 1, 1))
+    .replace('.', '');
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
 export default function GithubStats() {
+  const { t } = useLanguage();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -64,33 +74,35 @@ export default function GithubStats() {
   const kpis = stats
     ? [
         {
-          label: 'Contribuições no GitHub',
+          label: t.stats.kpiContribs,
           value: stats.hasContributionData
-            ? stats.allTimeContributions.toLocaleString('pt-BR')
+            ? stats.allTimeContributions.toLocaleString(t.locale)
             : '--',
           sub: stats.hasContributionData
-            ? `${stats.totalContributions.toLocaleString('pt-BR')} nos últimos 12m • Desde ${stats.joinedYear}`
-            : `Desde ${stats.joinedYear} no GitHub`,
+            ? `${stats.totalContributions.toLocaleString(t.locale)} ${t.stats.last12m} • ${t.stats.since} ${stats.joinedYear}`
+            : `${t.stats.since} ${stats.joinedYear} ${t.stats.onGithub}`,
           icon: <Activity size={18} className="text-terminal-green" />,
         },
         {
-          label: 'Repositórios Públicos',
+          label: t.stats.kpiRepos,
           value: stats.publicRepos,
           sub: `${stats.totalStars} stars • ${stats.totalForks} forks`,
           icon: <FolderGit2 size={18} className="text-cyan-400" />,
         },
         {
-          label: 'Dias Ativos no Ano',
+          label: t.stats.kpiActiveDays,
           value: stats.hasContributionData ? stats.activeDays : '--',
           sub: stats.hasContributionData
-            ? `${Math.round((stats.activeDays / 365) * 100)}% do calendário`
-            : 'Aguardando sincronização',
+            ? `${Math.round((stats.activeDays / 365) * 100)}% ${t.stats.calendarPct}`
+            : t.stats.waitingSync,
           icon: <GitCommit size={18} className="text-emerald-400" />,
         },
         {
-          label: 'Maior Sequência',
-          value: stats.hasContributionData ? `${stats.longestStreak} dias` : '--',
-          sub: 'Streak consecutivo',
+          label: t.stats.kpiStreak,
+          value: stats.hasContributionData
+            ? `${stats.longestStreak} ${t.stats.daysUnit}`
+            : '--',
+          sub: t.stats.streakSub,
           icon: <Flame size={18} className="text-terminal-yellow" />,
         },
       ]
@@ -113,9 +125,7 @@ export default function GithubStats() {
               <span className="text-terminal-green">&gt;</span>
               <span>gh stats --user=Sasagayo29</span>
             </h2>
-            <p className="text-gray-500 mt-2 text-xs sm:text-sm">
-              Telemetria pública sincronizada em tempo real com o perfil do GitHub.
-            </p>
+            <p className="text-gray-500 mt-2 text-xs sm:text-sm">{t.stats.subtitle}</p>
           </motion.div>
 
           <div className="flex items-center gap-2">
@@ -126,7 +136,7 @@ export default function GithubStats() {
               className="inline-flex items-center gap-1.5 text-xs px-3 py-2 rounded bg-surface border border-gray-700 hover:border-terminal-green text-gray-300 hover:text-terminal-green transition-colors disabled:opacity-50"
             >
               <RefreshCw size={13} className={refreshing ? 'animate-spin' : ''} />
-              <span>{refreshing ? 'Sincronizando...' : 'Atualizar'}</span>
+              <span>{refreshing ? t.stats.syncing : t.stats.refresh}</span>
             </button>
 
             <a
@@ -177,11 +187,11 @@ export default function GithubStats() {
                 <div className="flex items-center justify-between mb-6">
                   <h3 className="text-sm font-bold text-white flex items-center gap-2">
                     <Calendar size={16} className="text-terminal-green" />
-                    Contribuições por Mês (Último Ano)
+                    {t.stats.monthlyTitle}
                   </h3>
                   {stats.hasContributionData && (
                     <span className="text-[11px] text-gray-500">
-                      Pico: {maxMonthly} contrib.
+                      {t.stats.peak}: {maxMonthly} {t.stats.contribsShort}
                     </span>
                   )}
                 </div>
@@ -189,6 +199,7 @@ export default function GithubStats() {
                 {stats.monthlyActivity.length > 0 ? (
                   <div className="grid grid-cols-12 gap-1.5 sm:gap-2.5 items-end pt-2">
                     {stats.monthlyActivity.map((month) => {
+                      const monthLabel = formatMonthKey(month.key, t.locale);
                       const barHeightPx =
                         month.count > 0
                           ? Math.max(Math.round((month.count / maxMonthly) * MAX_BAR_PX), 8)
@@ -206,7 +217,7 @@ export default function GithubStats() {
                             style={{ height: `${MAX_BAR_PX}px` }}
                           >
                             <div
-                              title={`${month.label}: ${month.count} contribuições`}
+                              title={`${monthLabel}: ${month.count} ${t.stats.contribsWord}`}
                               style={{ height: `${barHeightPx}px` }}
                               className={`w-full rounded-t transition-all ${
                                 month.count > 0
@@ -216,7 +227,7 @@ export default function GithubStats() {
                             />
                           </div>
                           <span className="text-[10px] text-gray-500 mt-2 truncate">
-                            {month.label}
+                            {monthLabel}
                           </span>
                         </div>
                       );
@@ -224,13 +235,13 @@ export default function GithubStats() {
                   </div>
                 ) : (
                   <div className="h-40 flex flex-col items-center justify-center text-center gap-3 text-xs text-gray-500">
-                    <p>Serviço público de contribuições indisponível no momento.</p>
+                    <p>{t.stats.unavailable}</p>
                     <button
                       type="button"
                       onClick={() => loadStats(true)}
                       className="px-3 py-1.5 rounded border border-terminal-green/50 text-terminal-green hover:bg-terminal-green/10 transition-colors"
                     >
-                      Tentar novamente
+                      {t.stats.retry}
                     </button>
                   </div>
                 )}
@@ -241,7 +252,7 @@ export default function GithubStats() {
                 <div>
                   <h3 className="text-sm font-bold text-white flex items-center gap-2 mb-5">
                     <Code2 size={16} className="text-cyan-400" />
-                    Top Linguagens (por Repositório)
+                    {t.stats.topLangsTitle}
                   </h3>
 
                   <div className="h-3 w-full rounded-full overflow-hidden flex gap-0.5 mb-6 bg-gray-900">
@@ -256,7 +267,7 @@ export default function GithubStats() {
                     {stats.otherLanguagesPercent > 0 && (
                       <div
                         style={{ width: `${stats.otherLanguagesPercent}%` }}
-                        title={`Outras linguagens: ${stats.otherLanguagesPercent}%`}
+                        title={`${t.stats.otherLangs}: ${stats.otherLanguagesPercent}%`}
                         className="bg-gray-600/70"
                       />
                     )}
@@ -291,7 +302,7 @@ export default function GithubStats() {
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-terminal-green animate-pulse" />
-                  Calendário de Contribuições
+                  {t.stats.calendarTitle}
                 </h3>
 
                 <div className="flex gap-2 text-xs">
@@ -303,7 +314,7 @@ export default function GithubStats() {
                         : 'border-gray-800 text-gray-400 hover:text-white'
                     }`}
                   >
-                    Heatmap Live
+                    {t.stats.heatmapBtn}
                   </button>
                   <button
                     onClick={() => setGraphMode('pacman')}
@@ -313,7 +324,7 @@ export default function GithubStats() {
                         : 'border-gray-800 text-gray-400 hover:text-white'
                     }`}
                   >
-                    Pacman Graph
+                    {t.stats.pacmanBtn}
                   </button>
                 </div>
               </div>
@@ -327,7 +338,7 @@ export default function GithubStats() {
                     {stats.contributions.map((day) => (
                       <div
                         key={day.date}
-                        title={`${day.date}: ${day.count} contribuições`}
+                        title={`${day.date}: ${day.count} ${t.stats.contribsWord}`}
                         className={`w-3 h-3 rounded-[2px] transition-transform hover:scale-125 ${
                           LEVEL_COLORS[day.level] || LEVEL_COLORS[0]
                         }`}

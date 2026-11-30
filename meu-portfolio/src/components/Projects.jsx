@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Star, GitFork, RefreshCw, ArrowUpRight } from 'lucide-react';
-import { projects } from '../data/projects';
 import { fetchGithubRepos } from '../services/github';
+import { useLanguage } from '../context/LanguageContext';
 import ProjectModal from './ProjectModal';
 
-const formatUpdatedAt = (dateStr) => {
+const ALL_FILTER = '__ALL__';
+
+const formatUpdatedAt = (dateStr, locale) => {
   if (!dateStr) return '';
-  return new Intl.DateTimeFormat('pt-BR', {
+  return new Intl.DateTimeFormat(locale, {
     month: 'short',
     year: 'numeric',
   })
@@ -71,31 +73,41 @@ const GlowCard = ({ project, onClick, index }) => {
 };
 
 export default function Projects() {
+  const { t } = useLanguage();
   const [githubRepos, setGithubRepos] = useState([]);
   const [loadingRepos, setLoadingRepos] = useState(true);
-  const [repoError, setRepoError] = useState('');
-  const [activeLanguage, setActiveLanguage] = useState('Todos');
+  const [repoError, setRepoError] = useState(false);
+  const [activeLanguage, setActiveLanguage] = useState(ALL_FILTER);
   const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
     fetchGithubRepos()
       .then((repos) => setGithubRepos(repos))
-      .catch(() => setRepoError('Limite da API do GitHub atingido temporariamente.'))
+      .catch(() => setRepoError(true))
       .finally(() => setLoadingRepos(false));
   }, []);
 
   const languages = useMemo(() => {
     const langs = Array.from(new Set(githubRepos.map((r) => r.category)));
-    return ['Todos', ...langs];
+    return [ALL_FILTER, ...langs];
   }, [githubRepos]);
 
   const filteredRepos = useMemo(() => {
-    if (activeLanguage === 'Todos') return githubRepos;
+    if (activeLanguage === ALL_FILTER) return githubRepos;
     return githubRepos.filter((r) => r.category === activeLanguage);
   }, [githubRepos, activeLanguage]);
 
+  const getFilterLabel = (langKey) => {
+    if (langKey === ALL_FILTER) return t.projects.allFilter;
+    if (langKey === 'Outros') return t.projects.otherCategory;
+    return langKey;
+  };
+
   return (
-    <section id="projetos" className="py-20 bg-transparent text-gray-300 font-mono border-t border-gray-800 relative">
+    <section
+      id="projetos"
+      className="py-20 bg-transparent text-gray-300 font-mono border-t border-gray-800 relative"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Projetos Corporativos em Destaque */}
         <div className="mb-16">
@@ -106,12 +118,17 @@ export default function Projects() {
             className="text-2xl md:text-3xl text-white font-bold mb-8 flex items-center gap-3"
           >
             <span className="text-terminal-green">{'>'}</span>
-            <span>ls ./projetos/destaques</span>
+            <span>{t.projects.featuredCmd}</span>
           </motion.h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {projects.featured.map((project, idx) => (
-              <GlowCard key={project.id} project={project} index={idx} onClick={setSelectedProject} />
+            {t.projects.featured.map((project, idx) => (
+              <GlowCard
+                key={project.id}
+                project={project}
+                index={idx}
+                onClick={setSelectedProject}
+              />
             ))}
           </div>
         </div>
@@ -132,34 +149,36 @@ export default function Projects() {
             <span className="text-xs text-gray-500 flex items-center gap-2">
               <RefreshCw
                 size={12}
-                className={loadingRepos ? 'animate-spin text-terminal-green' : 'text-terminal-green'}
+                className={
+                  loadingRepos ? 'animate-spin text-terminal-green' : 'text-terminal-green'
+                }
               />
               {loadingRepos
-                ? 'Sincronizando com GitHub...'
-                : `${filteredRepos.length} de ${githubRepos.length} repositórios`}
+                ? t.projects.syncing
+                : `${filteredRepos.length} ${t.projects.of} ${githubRepos.length} ${t.projects.reposLabel}`}
             </span>
           </div>
 
           {/* Filtros dinâmicos por linguagem */}
           {!loadingRepos && !repoError && (
             <div className="flex flex-wrap gap-2 mb-6 border-b border-gray-800 pb-4">
-              {languages.map((lang) => (
+              {languages.map((langKey) => (
                 <button
-                  key={lang}
-                  onClick={() => setActiveLanguage(lang)}
+                  key={langKey}
+                  onClick={() => setActiveLanguage(langKey)}
                   className={`px-3 py-1.5 text-xs md:text-sm rounded transition-colors ${
-                    activeLanguage === lang
+                    activeLanguage === langKey
                       ? 'bg-terminal-green/10 text-terminal-green border border-terminal-green/30'
                       : 'text-gray-500 hover:text-gray-300 hover:bg-gray-800/50 border border-transparent'
                   }`}
                 >
-                  {lang}
+                  {getFilterLabel(langKey)}
                 </button>
               ))}
             </div>
           )}
 
-          {/* Container com rolagem 4x3 (4 colunas x 3 linhas visíveis) */}
+          {/* Container com rolagem 4x3 */}
           {loadingRepos ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[...Array(12)].map((_, i) => (
@@ -181,7 +200,7 @@ export default function Projects() {
             </div>
           ) : repoError ? (
             <div className="p-6 bg-surface border border-red-900/50 rounded-lg text-sm text-red-400">
-              {repoError}
+              {t.projects.repoError}
             </div>
           ) : (
             <div className="bg-[#0a0d12]/50 border border-gray-800/80 rounded-lg p-3 backdrop-blur-sm">
@@ -197,7 +216,6 @@ export default function Projects() {
                     onClick={() => setSelectedProject(repo)}
                     className="h-[152px] bg-[#0f141b] border border-gray-800 rounded-lg p-4 hover:border-terminal-green/50 hover:bg-[#131a24] transition-all cursor-pointer group flex flex-col"
                   >
-                    {/* Título e métricas */}
                     <div className="flex justify-between items-start gap-2 mb-2">
                       <h4
                         title={repo.title}
@@ -223,31 +241,29 @@ export default function Projects() {
                       </div>
                     </div>
 
-                    {/* Descrição ou fallback minimalista de terminal */}
                     {repo.description ? (
                       <p className="text-gray-400 text-xs font-sans leading-relaxed line-clamp-2">
                         {repo.description}
                       </p>
                     ) : (
                       <p className="text-gray-500/80 text-[11px] font-mono leading-relaxed">
-                        <span className="text-terminal-green/70">//</span> inspecionar código e README
+                        <span className="text-terminal-green/70">//</span> {t.projects.noDescFallback}
                       </p>
                     )}
 
-                    {/* Rodapé: stack + data de atualização */}
                     <div className="flex items-center justify-between gap-2 mt-auto pt-3 border-t border-gray-800/60">
                       <div className="flex flex-wrap gap-1.5 min-w-0 overflow-hidden">
-                        {repo.techStack.slice(0, 2).map((t, i) => (
+                        {repo.techStack.slice(0, 2).map((tech, i) => (
                           <span
                             key={i}
                             className="text-[10px] text-cyan-400/90 bg-cyan-400/10 border border-cyan-400/20 px-2 py-0.5 rounded truncate"
                           >
-                            {t}
+                            {tech}
                           </span>
                         ))}
                       </div>
                       <span className="text-[10px] text-gray-600 shrink-0">
-                        {formatUpdatedAt(repo.updatedAt)}
+                        {formatUpdatedAt(repo.updatedAt, t.locale)}
                       </span>
                     </div>
                   </div>

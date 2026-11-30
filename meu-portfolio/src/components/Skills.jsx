@@ -1,8 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Database, Layout, Server, BarChart, Settings } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Skills() {
+  const { lang, t } = useLanguage();
+
   const skillGroups = [
     {
       file: 'backend.sh',
@@ -26,7 +29,7 @@ export default function Skills() {
       file: 'data_science.py',
       icon: <BarChart size={18} className="text-green-400" />,
       status: 'analyzing',
-      techs: ['Pandas', 'NumPy', 'Power BI', 'ETL (Airbyte)', 'IA'],
+      techs: ['Pandas', 'NumPy', 'Power BI', 'ETL (Airbyte)', lang === 'en' ? 'AI / ML' : 'IA'],
     },
     {
       file: 'devops_tools.cfg',
@@ -65,9 +68,7 @@ export default function Skills() {
             <span className="text-terminal-green">{'>'}</span>
             <span>htop --user=riquelmy</span>
           </h2>
-          <p className="text-gray-500 mt-2 text-sm">
-            Monitorizando processos e dependências ativas no cluster principal...
-          </p>
+          <p className="text-gray-500 mt-2 text-sm">{t.skills.subtitle}</p>
         </motion.div>
 
         <motion.div

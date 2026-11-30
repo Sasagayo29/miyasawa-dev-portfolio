@@ -24,10 +24,12 @@ import {
   getFileExtension,
   resolveGithubImageUrl,
 } from '../services/github';
+import { useLanguage } from '../context/LanguageContext';
 
 const IMAGE_EXTS = new Set(['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'ico', 'bmp']);
 
 export default function ProjectModal({ project, isOpen, onClose }) {
+  const { lang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState('readme');
   const [readme, setReadme] = useState('');
   const [files, setFiles] = useState([]);
@@ -41,7 +43,6 @@ export default function ProjectModal({ project, isOpen, onClose }) {
   const [loadingFileContent, setLoadingFileContent] = useState(false);
   const [error, setError] = useState('');
 
-  // Reset de estados e carregamento do README ao abrir um repositório
   useEffect(() => {
     if (!isOpen || !project?.isGithubRepo) return;
 
@@ -70,7 +71,6 @@ export default function ProjectModal({ project, isOpen, onClose }) {
     };
   }, [isOpen, project]);
 
-  // Carrega o diretório atual quando a aba "Arquivos" está ativa
   useEffect(() => {
     if (!isOpen || !project?.isGithubRepo || activeTab !== 'files' || selectedFile) return;
 
@@ -130,7 +130,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback silencioso se o navegador bloquear clipboard
+      // Fallback silencioso
     }
   };
 
@@ -271,7 +271,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                     className="hidden sm:flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 transition-colors"
                   >
                     <Globe size={13} />
-                    <span>Demo</span>
+                    <span>{t.modal.demo}</span>
                   </a>
                 )}
 
@@ -314,7 +314,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                       : 'border-transparent text-gray-500 hover:text-gray-300'
                   }`}
                 >
-                  <FolderTree size={14} /> Arquivos
+                  <FolderTree size={14} /> {t.modal.filesTab}
                 </button>
               </div>
             )}
@@ -324,14 +324,14 @@ export default function ProjectModal({ project, isOpen, onClose }) {
               {!project.isGithubRepo ? (
                 <>
                   <span className="inline-block text-xs text-terminal-yellow bg-terminal-yellow/10 px-2 py-1 rounded mb-4 font-mono">
-                    {project.category || 'Sistema'}
+                    {project.category || (lang === 'en' ? 'System' : 'Sistema')}
                   </span>
-                  <h4 className="text-lg text-white font-semibold mb-3">Visão Geral</h4>
-                  <p className="font-sans text-gray-300">
-                    {project.description || 'Abra a aba "Arquivos" acima para explorar o código-fonte deste repositório.'}
+                  <h4 className="text-lg text-white font-semibold mb-3">{t.modal.overview}</h4>
+                  <p className="leading-relaxed mb-6 text-gray-400">
+                    {project.description || project.desc}
                   </p>
 
-                  <h4 className="text-lg text-white font-semibold mb-3">Stack Tecnológica</h4>
+                  <h4 className="text-lg text-white font-semibold mb-3">{t.modal.techStack}</h4>
                   <div className="flex flex-wrap gap-2">
                     {(project.techStack || project.tech || []).map((tech, index) => (
                       <span
@@ -359,8 +359,10 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                   </ReactMarkdown>
                 ) : (
                   <div className="font-mono text-sm text-gray-400 space-y-3">
-                    <p className="text-terminal-yellow">// Nenhum README.md encontrado neste repositório.</p>
-                    <p className="font-sans text-gray-300">{project.description}</p>
+                    <p className="text-terminal-yellow">{t.modal.noReadme}</p>
+                    <p className="font-sans text-gray-300">
+                      {project.description || t.modal.noReadmeFallback}
+                    </p>
                   </div>
                 )
               ) : (
@@ -382,8 +384,12 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                           onClick={handleCopyCode}
                           className="flex items-center gap-1 text-gray-300 hover:text-terminal-green transition-colors"
                         >
-                          {copied ? <Check size={13} className="text-terminal-green" /> : <Copy size={13} />}
-                          <span>{copied ? 'Copiado' : 'Copiar'}</span>
+                          {copied ? (
+                            <Check size={13} className="text-terminal-green" />
+                          ) : (
+                            <Copy size={13} />
+                          )}
+                          <span>{copied ? t.modal.copied : t.modal.copy}</span>
                         </button>
                       )}
 
@@ -404,13 +410,13 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                           onClick={handleGoBack}
                           className="flex items-center gap-1 text-terminal-green hover:underline"
                         >
-                          <ArrowLeft size={13} /> voltar
+                          <ArrowLeft size={13} /> {t.modal.back}
                         </button>
                       )}
                     </div>
                   </div>
 
-                  {/* Conteúdo: Visualizador de arquivo OU Lista do diretório */}
+                  {/* Visualizador de arquivo OU Lista do diretório */}
                   <div className="border-x border-b border-gray-800 rounded-b overflow-hidden">
                     {selectedFile ? (
                       loadingFileContent ? (
@@ -445,7 +451,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 px-4 py-2 rounded bg-terminal-green/10 text-terminal-green border border-terminal-green/30 hover:bg-terminal-green/20 text-xs transition-colors"
                           >
-                            <span>Abrir arquivo no GitHub</span>
+                            <span>{t.modal.openGithub}</span>
                             <ExternalLink size={13} />
                           </a>
                         </div>
