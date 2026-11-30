@@ -12,9 +12,9 @@ export const translations = {
       openMenu: 'Open menu',
     },
     hero: {
-      badge: 'AddValue & Kinross • Industrial Data & Full Stack',
+      badge: 'AddValue & Kinross • PL Developer Analyst & Full Stack',
       titleLine1: 'Software Engineer &',
-      titleLine2: 'Mid-Level Data Analyst.',
+      titleLine2: 'PL Developer Analyst.',
       summary:
         'Engineering mission-critical full-stack systems, offline-first architectures, computer vision models, and enterprise RPA for industrial operations. Systems Analysis & Development undergraduate at IFTM.',
       ctaProjects: 'Explore Projects',
@@ -35,16 +35,16 @@ export const translations = {
         'Checking health of mission-critical services...\n[OK] MAPRIX Enterprise: Active and responsive.\n[OK] MoviMeX: Background sync operational.\n[OK] KAD Console: WinRM and Active Directory tunnel established.\nUptime: 99.99% — Uninterrupted industrial operations.',
       timeline: [
         {
-          role: 'Industrial Data Analyst / Consultant',
+          role: 'PL Developer Analyst / Consultant',
           company: 'AddValue & Kinross Gold Corporation',
           date: 'Oct 2025 - Present',
           desc: 'Building enterprise software, RPA pipelines, offline-first PWAs, and industrial data architectures.',
         },
         {
-          role: 'IT Support Specialist (L1/L2)',
-          company: 'Softcom',
-          date: 'Mar 2025 - Aug 2025',
-          desc: 'Infrastructure support, incident troubleshooting, and local network stabilization.',
+          role: 'Industrial Data Analyst / Consultant',
+          company: 'Radix & Kinross Gold Corporation',
+          date: 'Oct 2025 - Present',
+          desc: 'Building enterprise software, RPA pipelines, offline-first PWAs, and industrial data architectures.',
         },
         {
           role: 'Automation & Monitoring Intern',
