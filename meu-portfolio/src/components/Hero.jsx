@@ -65,7 +65,7 @@ export default function Hero({ onOpenContact }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Coluna Esquerda: Apresentação Principal */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terminal-green/10 border border-terminal-green/30 text-terminal-green text-xs mb-6">
+            <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-terminal-green text-xs mb-6">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-terminal-green opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-terminal-green" />
@@ -107,6 +107,7 @@ export default function Hero({ onOpenContact }) {
               <span className="text-gray-500">*/</span>
             </motion.p>
 
+            {/* Botões Liquid Glass */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -115,20 +116,22 @@ export default function Hero({ onOpenContact }) {
             >
               <button
                 onClick={() => scrollTo('projetos')}
-                className="px-6 py-3 bg-terminal-green/15 text-terminal-green border border-terminal-green/60 hover:bg-terminal-green/25 hover:shadow-[0_0_20px_rgba(46,160,67,0.3)] transition-all rounded text-sm flex items-center gap-2"
+                className="liquid-glass-btn-primary px-6 py-3 text-white rounded-full text-sm flex items-center gap-2 font-semibold"
               >
                 <span>{t.hero.ctaProjects}</span>
                 <ArrowRight size={16} />
               </button>
+
               <button
                 onClick={() => scrollTo('stats')}
-                className="px-6 py-3 text-gray-300 border border-gray-700 hover:border-cyan-400/60 hover:text-white transition-colors rounded text-sm"
+                className="liquid-glass-btn px-6 py-3 text-gray-200 hover:text-white rounded-full text-sm"
               >
                 {t.hero.ctaStats}
               </button>
+
               <button
                 onClick={() => (onOpenContact ? onOpenContact() : scrollTo('contato'))}
-                className="px-6 py-3 text-gray-300 border border-gray-700 hover:border-terminal-green/60 hover:text-terminal-green transition-colors rounded text-sm"
+                className="liquid-glass-btn px-6 py-3 text-gray-200 hover:text-terminal-green rounded-full text-sm"
               >
                 {t.hero.ctaContact}
               </button>

@@ -7,7 +7,6 @@ export default function About() {
   const { lang, t } = useLanguage();
   const [output, setOutput] = useState([]);
 
-  // Limpa logs antigos do terminal ao alternar o idioma
   useEffect(() => {
     setOutput([]);
   }, [lang]);
@@ -116,25 +115,25 @@ export default function About() {
               <div className="flex gap-2 ml-4">
                 <button
                   onClick={() => handleCommand('focus')}
-                  className="whitespace-nowrap text-[10px] md:text-xs px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded text-gray-400 transition-colors"
+                  className="liquid-glass-pill whitespace-nowrap text-[10px] md:text-xs px-2.5 py-1 rounded-full text-gray-300 hover:text-white"
                 >
                   cat tech_radar
                 </button>
                 <button
                   onClick={() => handleCommand('repos')}
-                  className="whitespace-nowrap text-[10px] md:text-xs px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded text-gray-400 transition-colors"
+                  className="liquid-glass-pill whitespace-nowrap text-[10px] md:text-xs px-2.5 py-1 rounded-full text-gray-300 hover:text-white"
                 >
                   cat repos.json
                 </button>
                 <button
                   onClick={() => handleCommand('status')}
-                  className="whitespace-nowrap text-[10px] md:text-xs px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded text-gray-400 transition-colors"
+                  className="liquid-glass-pill whitespace-nowrap text-[10px] md:text-xs px-2.5 py-1 rounded-full text-gray-300 hover:text-white"
                 >
                   status
                 </button>
                 <button
                   onClick={() => handleCommand('clear')}
-                  className="whitespace-nowrap text-[10px] md:text-xs px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded text-gray-400 transition-colors"
+                  className="liquid-glass-pill whitespace-nowrap text-[10px] md:text-xs px-2.5 py-1 rounded-full text-gray-300 hover:text-white"
                 >
                   clear
                 </button>

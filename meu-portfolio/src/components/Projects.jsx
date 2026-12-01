@@ -159,17 +159,17 @@ export default function Projects() {
             </span>
           </div>
 
-          {/* Filtros dinâmicos por linguagem */}
+          {/* Filtros dinâmicos por linguagem em Liquid Glass */}
           {!loadingRepos && !repoError && (
             <div className="flex flex-wrap gap-2 mb-6 border-b border-gray-800 pb-4">
               {languages.map((langKey) => (
                 <button
                   key={langKey}
                   onClick={() => setActiveLanguage(langKey)}
-                  className={`px-3 py-1.5 text-xs md:text-sm rounded transition-colors ${
+                  className={`px-3.5 py-1.5 text-xs md:text-sm rounded-full ${
                     activeLanguage === langKey
-                      ? 'bg-terminal-green/10 text-terminal-green border border-terminal-green/30'
-                      : 'text-gray-500 hover:text-gray-300 hover:bg-gray-800/50 border border-transparent'
+                      ? 'liquid-glass-btn-primary text-white font-semibold'
+                      : 'liquid-glass-pill text-gray-400 hover:text-white'
                   }`}
                 >
                   {getFilterLabel(langKey)}

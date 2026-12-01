@@ -133,7 +133,7 @@ export default function GithubStats() {
               type="button"
               onClick={() => loadStats(true)}
               disabled={refreshing}
-              className="inline-flex items-center gap-1.5 text-xs px-3 py-2 rounded bg-surface border border-gray-700 hover:border-terminal-green text-gray-300 hover:text-terminal-green transition-colors disabled:opacity-50"
+              className="liquid-glass-pill inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-full text-gray-200 hover:text-terminal-green disabled:opacity-50"
             >
               <RefreshCw size={13} className={refreshing ? 'animate-spin' : ''} />
               <span>{refreshing ? t.stats.syncing : t.stats.refresh}</span>
@@ -143,7 +143,7 @@ export default function GithubStats() {
               href="https://github.com/Sasagayo29"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs px-3.5 py-2 rounded bg-surface border border-gray-700 hover:border-terminal-green text-gray-300 hover:text-terminal-green transition-colors"
+              className="liquid-glass-pill inline-flex items-center gap-2 text-xs px-3.5 py-2 rounded-full text-gray-200 hover:text-terminal-green"
             >
               <span>github.com/Sasagayo29</span>
               <ExternalLink size={13} />
@@ -239,7 +239,7 @@ export default function GithubStats() {
                     <button
                       type="button"
                       onClick={() => loadStats(true)}
-                      className="px-3 py-1.5 rounded border border-terminal-green/50 text-terminal-green hover:bg-terminal-green/10 transition-colors"
+                      className="liquid-glass-btn-primary px-4 py-1.5 rounded-full text-white text-xs"
                     >
                       {t.stats.retry}
                     </button>
@@ -308,20 +308,20 @@ export default function GithubStats() {
                 <div className="flex gap-2 text-xs">
                   <button
                     onClick={() => setGraphMode('heatmap')}
-                    className={`px-3 py-1 rounded border transition-colors ${
+                    className={`px-3.5 py-1.5 rounded-full ${
                       graphMode === 'heatmap'
-                        ? 'bg-terminal-green/15 border-terminal-green/50 text-terminal-green'
-                        : 'border-gray-800 text-gray-400 hover:text-white'
+                        ? 'liquid-glass-btn-primary text-white font-semibold'
+                        : 'liquid-glass-pill text-gray-400 hover:text-white'
                     }`}
                   >
                     {t.stats.heatmapBtn}
                   </button>
                   <button
                     onClick={() => setGraphMode('pacman')}
-                    className={`px-3 py-1 rounded border transition-colors ${
+                    className={`px-3.5 py-1.5 rounded-full ${
                       graphMode === 'pacman'
-                        ? 'bg-terminal-green/15 border-terminal-green/50 text-terminal-green'
-                        : 'border-gray-800 text-gray-400 hover:text-white'
+                        ? 'liquid-glass-btn-primary text-white font-semibold'
+                        : 'liquid-glass-pill text-gray-400 hover:text-white'
                     }`}
                   >
                     {t.stats.pacmanBtn}

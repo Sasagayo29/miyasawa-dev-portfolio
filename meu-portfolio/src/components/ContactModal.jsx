@@ -48,7 +48,6 @@ const LinkedinIcon = ({ size = 20, className = '' }) => (
   </svg>
 );
 
-// Fios externos conectando os 5 nós do pentágono
 const OUTER_WEB_THREADS = [
   'M 200 68 Q 252 129 326 159',
   'M 326 159 Q 284 227 278 307',
@@ -79,8 +78,8 @@ export default function ContactModal({ isOpen, onClose }) {
         y: 68,
         xPct: 50,
         yPct: 17,
-        accent: 'text-terminal-yellow border-terminal-yellow/40 group-hover:border-terminal-yellow',
-        glow: 'rgba(250, 204, 21, 0.25)',
+        accent: 'text-terminal-yellow',
+        glow: 'rgba(250, 204, 21, 0.28)',
       },
       {
         id: 'github',
@@ -92,8 +91,8 @@ export default function ContactModal({ isOpen, onClose }) {
         y: 159,
         xPct: 81.5,
         yPct: 39.8,
-        accent: 'text-white border-gray-500/40 group-hover:border-terminal-green',
-        glow: 'rgba(46, 160, 67, 0.3)',
+        accent: 'text-white',
+        glow: 'rgba(46, 160, 67, 0.32)',
       },
       {
         id: 'copy',
@@ -105,8 +104,8 @@ export default function ContactModal({ isOpen, onClose }) {
         y: 307,
         xPct: 69.5,
         yPct: 76.8,
-        accent: 'text-cyan-400 border-cyan-400/40 group-hover:border-cyan-400',
-        glow: 'rgba(34, 211, 238, 0.25)',
+        accent: 'text-cyan-400',
+        glow: 'rgba(34, 211, 238, 0.28)',
       },
       {
         id: 'email',
@@ -118,8 +117,8 @@ export default function ContactModal({ isOpen, onClose }) {
         y: 307,
         xPct: 30.5,
         yPct: 76.8,
-        accent: 'text-terminal-green border-terminal-green/40 group-hover:border-terminal-green',
-        glow: 'rgba(46, 160, 67, 0.3)',
+        accent: 'text-terminal-green',
+        glow: 'rgba(46, 160, 67, 0.32)',
       },
       {
         id: 'linkedin',
@@ -131,8 +130,8 @@ export default function ContactModal({ isOpen, onClose }) {
         y: 159,
         xPct: 18.5,
         yPct: 39.8,
-        accent: 'text-sky-400 border-sky-400/40 group-hover:border-sky-400',
-        glow: 'rgba(56, 189, 248, 0.25)',
+        accent: 'text-sky-400',
+        glow: 'rgba(56, 189, 248, 0.28)',
       },
     ],
     [t]
@@ -185,10 +184,10 @@ export default function ContactModal({ isOpen, onClose }) {
             initial={{ opacity: 0, scale: 0.92, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 16 }}
-            className="relative w-full max-w-lg bg-surface border border-gray-700 rounded-xl shadow-2xl overflow-hidden z-10"
+            className="relative w-full max-w-lg liquid-glass-dock rounded-2xl overflow-hidden z-10"
           >
             {/* Header estilo Terminal */}
-            <div className="bg-[#0d1117] px-5 py-3.5 border-b border-gray-800 flex items-center justify-between">
+            <div className="bg-[#0d1117]/75 px-5 py-3.5 border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-2.5 text-xs sm:text-sm text-gray-300">
                 <Network size={16} className="text-terminal-green" />
                 <span>~/network/connections.net</span>
@@ -196,14 +195,14 @@ export default function ContactModal({ isOpen, onClose }) {
               <button
                 onClick={onClose}
                 aria-label="Close"
-                className="text-gray-400 hover:text-white transition-colors"
+                className="liquid-glass-pill p-1.5 rounded-full text-gray-400 hover:text-white"
               >
-                <X size={18} />
+                <X size={16} />
               </button>
             </div>
 
             {/* Palco da Teia */}
-            <div className="p-4 sm:p-6 bg-[#090d13]/90">
+            <div className="p-4 sm:p-6 bg-[#090d13]/70">
               <div className="relative w-full max-w-[400px] aspect-square mx-auto select-none">
                 <svg
                   viewBox="0 0 400 400"
@@ -271,23 +270,23 @@ export default function ContactModal({ isOpen, onClose }) {
                   })}
                 </svg>
 
-                {/* Nó Central */}
+                {/* Nó Central Liquid Glass */}
                 <motion.button
                   type="button"
                   onClick={() => setExpanded((prev) => !prev)}
                   whileTap={{ scale: 0.94 }}
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0d1117] border-2 border-terminal-green flex flex-col items-center justify-center shadow-[0_0_25px_rgba(46,160,67,0.35)] hover:shadow-[0_0_35px_rgba(57,211,83,0.55)] transition-shadow"
+                  className="liquid-glass-btn-primary absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center"
                 >
                   <span className="absolute inset-0 rounded-full border border-terminal-green/40 animate-ping opacity-30 pointer-events-none" />
-                  <span className="text-terminal-green font-bold text-sm sm:text-base tracking-wider">
+                  <span className="text-white font-bold text-sm sm:text-base tracking-wider">
                     RM
                   </span>
-                  <span className="text-[8px] sm:text-[9px] text-gray-400 uppercase mt-0.5">
+                  <span className="text-[8px] sm:text-[9px] text-emerald-200 uppercase mt-0.5">
                     {expanded ? t.contactModal.online : t.contactModal.open}
                   </span>
                 </motion.button>
 
-                {/* Nós de Contato */}
+                {/* Nós de Contato Liquid Glass */}
                 {contacts.map((node, idx) => {
                   const Icon = node.id === 'copy' && copied ? Check : node.icon;
                   const isExternal = node.href?.startsWith('http');
@@ -295,9 +294,9 @@ export default function ContactModal({ isOpen, onClose }) {
                   const card = (
                     <div
                       style={{
-                        boxShadow: hoveredId === node.id ? `0 0 22px ${node.glow}` : 'none',
+                        boxShadow: hoveredId === node.id ? `0 0 24px ${node.glow}` : undefined,
                       }}
-                      className={`group flex flex-col items-center justify-center w-20 sm:w-24 py-2.5 px-1.5 rounded-xl bg-[#0d1117]/95 border backdrop-blur-md transition-all duration-200 hover:scale-105 ${node.accent}`}
+                      className={`liquid-glass-btn group flex flex-col items-center justify-center w-20 sm:w-24 py-2.5 px-1.5 rounded-2xl hover:scale-105 ${node.accent}`}
                     >
                       <Icon
                         size={20}
@@ -311,7 +310,7 @@ export default function ContactModal({ isOpen, onClose }) {
                       {isExternal && (
                         <ExternalLink
                           size={9}
-                          className="text-gray-500 group-hover:text-terminal-green mt-0.5"
+                          className="text-gray-400 group-hover:text-terminal-green mt-0.5"
                         />
                       )}
                     </div>
@@ -371,7 +370,7 @@ export default function ContactModal({ isOpen, onClose }) {
             </div>
 
             {/* Barra de status inferior */}
-            <div className="bg-[#0d1117] px-5 py-3 border-t border-gray-800 flex items-center justify-between gap-3 text-[11px] text-gray-400">
+            <div className="bg-[#0d1117]/75 px-5 py-3 border-t border-white/10 flex items-center justify-between gap-3 text-[11px] text-gray-400">
               <span className="truncate">
                 <span className="text-terminal-green mr-1.5">&gt;</span>
                 {copied
@@ -380,7 +379,7 @@ export default function ContactModal({ isOpen, onClose }) {
                   ? `${activeNode.label}: ${activeNode.sub}`
                   : t.contactModal.defaultHint}
               </span>
-              <span className="text-[10px] text-gray-600 border border-gray-800 px-1.5 py-0.5 rounded shrink-0">
+              <span className="text-[10px] text-gray-500 border border-white/10 px-1.5 py-0.5 rounded shrink-0">
                 ESC
               </span>
             </div>
