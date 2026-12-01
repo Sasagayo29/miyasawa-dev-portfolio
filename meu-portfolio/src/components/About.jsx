@@ -89,9 +89,7 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Coluna 1: Git Timeline com linha Scroll-Linked */}
           <div ref={timelineRef} className="relative ml-3 space-y-8 py-4">
-            {/* Trilho base */}
             <span className="absolute left-0 top-4 bottom-4 w-[2px] bg-gray-800" />
-            {/* Linha viva ligada ao scroll */}
             <motion.span
               style={{ scaleY: lineScaleY, transformOrigin: 'top' }}
               className="absolute left-0 top-4 bottom-4 w-[2px] bg-gradient-to-b from-terminal-green via-emerald-400 to-cyan-400 shadow-[0_0_12px_rgba(46,160,67,0.75)]"
@@ -129,34 +127,39 @@ export default function About() {
             transition={{ duration: 0.5 }}
             className="bg-surface border border-gray-700 rounded-lg overflow-hidden shadow-2xl h-fit lg:sticky lg:top-28"
           >
-            <div className="bg-[#0d1117] px-4 py-3 border-b border-gray-700 flex justify-between items-center overflow-x-auto">
-              <div className="flex gap-2 min-w-[50px]">
-                <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                <div className="w-3 h-3 rounded-full bg-green-500/80" />
+            {/* Header responsivo: 2 linhas no mobile (sem corte nem scrollbar), 1 linha no desktop */}
+            <div className="bg-[#0d1117] px-4 py-3 border-b border-gray-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="flex items-center justify-between">
+                <div className="flex gap-2">
+                  <div className="w-3 h-3 rounded-full bg-red-500/80" />
+                  <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                  <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                </div>
+                <span className="sm:hidden text-[10px] text-gray-500">bash — shell</span>
               </div>
-              <div className="flex gap-2 ml-4">
+
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                 <button
                   onClick={() => handleCommand('focus')}
-                  className="liquid-glass-pill whitespace-nowrap text-[10px] md:text-xs px-2.5 py-1 rounded-full text-gray-300 hover:text-white"
+                  className="liquid-glass-pill text-center text-[11px] md:text-xs px-3 py-1.5 sm:py-1 rounded-full text-gray-300 hover:text-white"
                 >
                   cat tech_radar
                 </button>
                 <button
                   onClick={() => handleCommand('repos')}
-                  className="liquid-glass-pill whitespace-nowrap text-[10px] md:text-xs px-2.5 py-1 rounded-full text-gray-300 hover:text-white"
+                  className="liquid-glass-pill text-center text-[11px] md:text-xs px-3 py-1.5 sm:py-1 rounded-full text-gray-300 hover:text-white"
                 >
                   cat repos.json
                 </button>
                 <button
                   onClick={() => handleCommand('status')}
-                  className="liquid-glass-pill whitespace-nowrap text-[10px] md:text-xs px-2.5 py-1 rounded-full text-gray-300 hover:text-white"
+                  className="liquid-glass-pill text-center text-[11px] md:text-xs px-3 py-1.5 sm:py-1 rounded-full text-gray-300 hover:text-white"
                 >
                   status
                 </button>
                 <button
                   onClick={() => handleCommand('clear')}
-                  className="liquid-glass-pill whitespace-nowrap text-[10px] md:text-xs px-2.5 py-1 rounded-full text-gray-300 hover:text-white"
+                  className="liquid-glass-pill text-center text-[11px] md:text-xs px-3 py-1.5 sm:py-1 rounded-full text-gray-300 hover:text-white"
                 >
                   clear
                 </button>
