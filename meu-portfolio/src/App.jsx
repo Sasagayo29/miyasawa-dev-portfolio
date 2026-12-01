@@ -11,6 +11,7 @@ import BootScreen from './components/BootScreen';
 import CommandPalette from './components/CommandPalette';
 import ParticleBackground from './components/ParticleBackground';
 import ContactModal from './components/ContactModal';
+import ScrollProgress from './components/ScrollProgress';
 
 function App() {
   const [booting, setBooting] = useState(true);
@@ -22,6 +23,7 @@ function App() {
         <BootScreen onComplete={() => setBooting(false)} />
       ) : (
         <main className="min-h-screen bg-background selection:bg-terminal-green/30 selection:text-white relative">
+          <ScrollProgress />
           <ParticleBackground />
           <CommandPalette onOpenContact={() => setIsContactOpen(true)} />
           <ContactModal

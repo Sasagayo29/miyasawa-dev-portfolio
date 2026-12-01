@@ -175,3 +175,12 @@ body {
     background: #161b22;
   }
 }
+
+/* Scroll horizontal limpo para carrosséis */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

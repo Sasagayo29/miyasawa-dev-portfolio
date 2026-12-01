@@ -1,11 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { fetchGithubRepos } from '../services/github';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function About() {
   const { lang, t } = useLanguage();
   const [output, setOutput] = useState([]);
+  const timelineRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 65%'],
+  });
+
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 24,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     setOutput([]);
@@ -67,7 +79,7 @@ export default function About() {
         <motion.h2
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.5 }}
           className="text-2xl md:text-3xl text-white font-bold mb-8 flex items-center gap-3"
         >
           <span className="text-terminal-green">{'>'}</span>
@@ -75,16 +87,26 @@ export default function About() {
         </motion.h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {/* Coluna 1: Git Timeline */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative border-l-2 border-gray-800 ml-3 space-y-8 py-4"
-          >
+          {/* Coluna 1: Git Timeline com linha Scroll-Linked */}
+          <div ref={timelineRef} className="relative ml-3 space-y-8 py-4">
+            {/* Trilho base */}
+            <span className="absolute left-0 top-4 bottom-4 w-[2px] bg-gray-800" />
+            {/* Linha viva ligada ao scroll */}
+            <motion.span
+              style={{ scaleY: lineScaleY, transformOrigin: 'top' }}
+              className="absolute left-0 top-4 bottom-4 w-[2px] bg-gradient-to-b from-terminal-green via-emerald-400 to-cyan-400 shadow-[0_0_12px_rgba(46,160,67,0.75)]"
+            />
+
             {t.about.timeline.map((item, idx) => (
-              <div key={idx} className="relative pl-6 group">
-                <span className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gray-800 border-2 border-background group-hover:bg-terminal-green group-hover:shadow-[0_0_10px_rgba(46,160,67,0.8)] transition-all duration-300" />
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="relative pl-7 group"
+              >
+                <span className="absolute -left-[7px] top-1.5 w-4 h-4 rounded-full bg-[#0d1117] border-2 border-terminal-green group-hover:bg-terminal-green group-hover:shadow-[0_0_12px_rgba(46,160,67,0.9)] transition-all duration-300" />
 
                 <h4 className="text-white font-bold text-sm md:text-base group-hover:text-terminal-green transition-colors">
                   commit: {item.role}
@@ -95,16 +117,17 @@ export default function About() {
                 <p className="text-gray-400 text-xs md:text-sm font-sans leading-relaxed">
                   {item.desc}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </motion.div>
+          </div>
 
           {/* Coluna 2: Terminal Interativo */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-surface border border-gray-700 rounded-lg overflow-hidden shadow-2xl h-fit"
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5 }}
+            className="bg-surface border border-gray-700 rounded-lg overflow-hidden shadow-2xl h-fit lg:sticky lg:top-28"
           >
             <div className="bg-[#0d1117] px-4 py-3 border-b border-gray-700 flex justify-between items-center overflow-x-auto">
               <div className="flex gap-2 min-w-[50px]">
